@@ -3,12 +3,19 @@
 int main(void) {
     SetConfigFlags(FLAG_FULLSCREEN_MODE);
     InitWindow(0, 0, "raylib template");
-    SetTargetFPS(60);
+    const int WIDTH = GetRenderWidth();
+    const int HEIGHT = GetRenderHeight();
+    const int FONT_SIZE = 10;
+    const int TARGET_FPS = 120;
+    SetTargetFPS(TARGET_FPS);
 
     while (!WindowShouldClose()) {
         BeginDrawing();
         ClearBackground(BLACK);
-        DrawText("raylib template", 20, 20, 20, LIGHTGRAY);
+        DrawFPS(10, 10);
+        DrawText(TextFormat("%d x %d", WIDTH, HEIGHT), 10, 30, FONT_SIZE, RED);
+        DrawText("raylib template", 10, 40, 20, LIGHTGRAY);
+
         EndDrawing();
     }
 
