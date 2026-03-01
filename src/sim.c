@@ -1,4 +1,5 @@
 #include "sim.h"
+#include "color.h"
 #include "ecs.h"
 #include <raylib.h>
 #include <stdlib.h>
@@ -8,12 +9,6 @@ const int FONT_SIZE = 10;
 const int TARGET_FPS = 120;
 int WIDTH;
 int HEIGHT;
-
-Color random_color() {
-  Color colors[] = {RED,    GREEN, BLUE,    YELLOW,  ORANGE,
-                    PURPLE, PINK,  MAGENTA, SKYBLUE, LIME};
-  return colors[rand() % 10];
-}
 
 void spawn_objects(int count) {
   for (int i = 0; i < count; i++) {
@@ -25,7 +20,7 @@ void spawn_objects(int count) {
     velocities[e].vx = ((float)(rand() % 200) - 100.0f);
     velocities[e].vy = ((float)(rand() % 200) - 100.0f);
 
-    renderables[e].color = random_color();
+    renderables[e].color = color_random();
     renderables[e].radius = 10.0f + (float)(rand() % 20);
   }
 }
@@ -77,7 +72,7 @@ void sim_run() {
   HEIGHT = GetRenderHeight();
 
   ecs_init();
-  spawn_objects(10);
+  spawn_objects(800);
 
   while (!WindowShouldClose()) {
     float dt = GetFrameTime();
